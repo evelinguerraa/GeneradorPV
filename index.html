@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador de Página de Ventas — Evelina Guerra</title>
+<meta name="description" content="Generá el prompt perfecto para crear tu Página de Ventas profesional para infoproductos. Herramienta gratuita de Evelina Guerra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   DESIGN TOKENS
+   ============================================ */
+:root {
+    --bg-dark: #050711;
+    --bg-subtle: rgba(15, 18, 32, 0.6);
+    --card-bg: rgba(17, 22, 40, 0.55);
+    --primary: #A78BFA;
+    --primary-vivid: #8B5CF6;
+    --primary-glow: rgba(139, 92, 246, 0.15);
+    --secondary: #F59E0B;
+    --secondary-vivid: #D97706;
+    --secondary-glow: rgba(245, 158, 11, 0.12);
+    --accent: #F472B6;
+    --accent-glow: rgba(244, 114, 182, 0.1);
+    --success: #34D399;
+    --success-vivid: #10B981;
+    --danger: #EF4444;
+    --text-main: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-dim: #64748B;
+    --border-color: rgba(255, 255, 255, 0.06);
+    --border-hover: rgba(255, 255, 255, 0.12);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 9999px;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-display: 'Playfair Display', serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    background: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================
+   BACKGROUND AMBIENCE
+   ============================================ */
+.blob {
+    position: fixed; border-radius: 50%;
+    filter: blur(160px); pointer-events: none;
+    opacity: 0.15; z-index: 0;
+}
+.blob-1 { top: -12%; right: -10%; width: 550px; height: 550px; background: radial-gradient(circle, var(--primary-vivid), #6D28D9); }
+.blob-2 { bottom: -12%; left: -10%; width: 480px; height: 480px; background: radial-gradient(circle, var(--secondary), var(--accent)); }
+.blob-3 { top: 45%; left: 50%; transform: translate(-50%, -50%); width: 300px; height: 300px; background: radial-gradient(circle, var(--accent), var(--primary-vivid)); opacity: 0.05; }
+
+/* ============================================
+   HEADER
+   ============================================ */
+header {
+    background: rgba(5, 7, 17, 0.9);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 100;
+}
+.logo-area { display: flex; align-items: center; gap: 14px; }
+.logo-badge {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--secondary), #F59E0B, var(--accent));
+    color: #020617;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700; font-size: 14px;
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.45);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    animation: pulseGlow 3s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 25px rgba(245, 158, 11, 0.4); }
+    50% { box-shadow: 0 0 45px rgba(245, 158, 11, 0.7); }
+}
+.logo-text h1 { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: #fff; line-height: 1.2; }
+.logo-text span { font-family: var(--font-mono); font-size: 9px; color: var(--secondary); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-top: 2px; }
+.header-tag {
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--accent);
+    background: var(--accent-glow);
+    border: 1px solid rgba(244, 114, 182, 0.2);
+    padding: 5px 14px; border-radius: var(--radius-pill);
+    letter-spacing: 0.1em;
+}
+
+/* ============================================
+   MAIN
+   ============================================ */
+main {
+    flex: 1; max-width: 900px; width: 100%;
+    margin: 32px auto 60px;
+    padding: 0 18px;
+    display: flex; flex-direction: column; gap: 22px;
+    position: relative; z-index: 10;
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+.progress-container {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    backdrop-filter: blur(12px);
+}
+.progress-bar-track {
+    width: 100%; height: 5px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: var(--radius-pill);
+    overflow: hidden; margin-bottom: 10px;
+}
+.progress-bar-fill {
+    height: 100%; width: 14.28%;
+    background: linear-gradient(90deg, var(--primary-vivid), var(--secondary), var(--accent));
+    border-radius: var(--radius-pill);
+    transition: width 0.5s var(--ease-out);
+    position: relative;
+}
+.progress-bar-fill::after {
+    content: ''; position: absolute;
+    right: 0; top: 50%; transform: translateY(-50%);
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--secondary);
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.6);
+    border: 2px solid var(--bg-dark);
+}
+.steps-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);
+}
+.steps-row strong { color: var(--secondary); }
+
+/* ============================================
+   PANEL
+   ============================================ */
+.panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+    padding: 38px 34px 34px;
+    min-height: 420px;
+    display: flex; flex-direction: column; justify-content: space-between;
+}
+
+/* ============================================
+   STEP CONTENT
+   ============================================ */
+.step-content { display: none; animation: fadeSlideIn 0.4s var(--ease-out); }
+.step-content.active { display: block; }
+@keyframes fadeSlideIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+.step-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--primary);
+    background: rgba(139, 92, 246, 0.1);
+    padding: 6px 14px; border-radius: var(--radius-pill);
+    border: 1px solid rgba(139, 92, 246, 0.18);
+    margin-bottom: 16px;
+}
+.step-title {
+    font-family: var(--font-display); font-size: 26px; font-weight: 700;
+    color: #fff; margin-bottom: 6px; line-height: 1.25;
+}
+.step-subtitle {
+    font-size: 14px; color: var(--text-muted);
+    margin-bottom: 26px; line-height: 1.6; max-width: 600px;
+}
+
+/* ============================================
+   OPTIONS GRID
+   ============================================ */
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px; margin-bottom: 12px;
+}
+.option-btn {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1.5px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-md);
+    padding: 20px 12px; text-align: center;
+    cursor: pointer; transition: all 0.25s var(--ease-out);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    user-select: none; position: relative; overflow: hidden;
+}
+.option-btn::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at center, rgba(139,92,246,0.07), transparent 70%);
+    opacity: 0; transition: opacity 0.3s ease;
+}
+.option-btn:hover::before { opacity: 1; }
+.option-btn:hover {
+    border-color: rgba(139, 92, 246, 0.25);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+.option-btn.active {
+    border-color: var(--primary);
+    background: rgba(139, 92, 246, 0.08);
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.15), inset 0 0 20px rgba(139,92,246,0.04);
+}
+.option-btn.active::after {
+    content: '✓'; position: absolute; top: 7px; right: 9px;
+    font-size: 10px; font-weight: 800; color: var(--success);
+    background: rgba(16, 185, 129, 0.15);
+    width: 19px; height: 19px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    animation: popIn 0.3s var(--ease-spring);
+}
+@keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+.option-icon { font-size: 28px; line-height: 1; }
+.option-title { font-size: 12px; font-weight: 700; color: #fff; line-height: 1.3; }
+
+/* Custom input */
+.custom-input-group { margin-top: 14px; display: none; }
+
+/* ============================================
+   CHECKBOX LIST
+   ============================================ */
+.checkbox-list { display: flex; flex-direction: column; gap: 10px; }
+.checkbox-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1.5px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-sm); padding: 15px 16px;
+    display: flex; align-items: center; gap: 14px;
+    cursor: pointer; transition: all 0.2s ease; user-select: none;
+}
+.checkbox-item:hover { border-color: rgba(139, 92, 246, 0.2); background: rgba(255, 255, 255, 0.03); }
+.checkbox-item.selected { border-color: rgba(52, 211, 153, 0.35); background: rgba(16, 185, 129, 0.04); }
+.check-indicator {
+    width: 22px; height: 22px; border-radius: 7px;
+    border: 2px solid rgba(255,255,255,0.14);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; color: transparent;
+    flex-shrink: 0; transition: all 0.2s var(--ease-spring);
+}
+.checkbox-item.selected .check-indicator {
+    background: var(--success-vivid); border-color: var(--success-vivid);
+    color: #020617; transform: scale(1.05);
+}
+.checkbox-text { font-size: 13px; line-height: 1.55; color: var(--text-main); }
+
+/* ============================================
+   FORM FIELDS
+   ============================================ */
+.form-group { margin-bottom: 20px; }
+.form-label { display: block; font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.form-label span { color: var(--accent); }
+.form-hint { font-size: 11px; color: var(--text-dim); margin-top: 5px; font-style: italic; }
+.form-input, .form-textarea {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px; color: #fff;
+    font-family: var(--font-body); font-size: 14px;
+    outline: none; transition: all 0.3s ease;
+}
+.form-textarea { min-height: 80px; resize: vertical; line-height: 1.5; }
+.form-input::placeholder, .form-textarea::placeholder { color: var(--text-dim); }
+.form-input:focus, .form-textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.12);
+    background: rgba(139, 92, 246, 0.03);
+}
+select option { background: #111424; color: #fff; }
+.form-input.error, .form-textarea.error {
+    border-color: var(--danger);
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.15);
+    animation: shake 0.4s ease;
+}
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+/* Two columns */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ============================================
+   IMAGE UPLOAD SECTION
+   ============================================ */
+.image-upload-zone {
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    background: rgba(255, 255, 255, 0.015);
+}
+.image-upload-zone:hover {
+    border-color: rgba(139, 92, 246, 0.3);
+    background: rgba(139, 92, 246, 0.03);
+}
+.image-upload-zone.dragover {
+    border-color: var(--secondary);
+    background: rgba(245, 158, 11, 0.05);
+    transform: scale(1.01);
+}
+.upload-icon { font-size: 40px; margin-bottom: 10px; display: block; }
+.upload-text { font-size: 14px; color: var(--text-muted); margin-bottom: 6px; }
+.upload-hint { font-size: 11px; color: var(--text-dim); }
+.upload-input { display: none; }
+
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+.image-card {
+    position: relative;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1.5px solid var(--border-color);
+    background: rgba(0,0,0,0.3);
+    aspect-ratio: 1;
+    animation: fadeSlideIn 0.3s var(--ease-out);
+}
+.image-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.image-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 50%);
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+.image-card:hover .image-card-overlay { opacity: 1; }
+.image-card-label {
+    font-size: 10px; color: #fff; font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.image-card-remove {
+    position: absolute; top: 6px; right: 6px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(239, 68, 68, 0.85);
+    color: #fff; border: none; cursor: pointer;
+    font-size: 11px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.2s ease;
+    z-index: 2;
+}
+.image-card:hover .image-card-remove { opacity: 1; }
+
+.image-tag-select {
+    width: 100%;
+    background: rgba(0,0,0,0.5);
+    border: none; border-top: 1px solid rgba(255,255,255,0.1);
+    color: var(--secondary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    padding: 6px 8px;
+    outline: none;
+    cursor: pointer;
+}
+.image-tag-select option { background: #111; color: #fff; }
+
+.images-counter {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    text-align: right;
+}
+
+/* ============================================
+   ACTION BUTTONS
+   ============================================ */
+.action-buttons {
+    display: flex; gap: 12px;
+    margin-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    padding-top: 20px;
+}
+.btn {
+    flex: 1; border-radius: var(--radius-pill); border: none;
+    font-family: var(--font-body); font-weight: 800;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em;
+    padding: 15px 22px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: all 0.3s var(--ease-out);
+    position: relative; overflow: hidden;
+}
+.btn::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    opacity: 0; transition: opacity 0.3s ease;
+}
+.btn:hover::before { opacity: 1; }
+.btn-next {
+    background: linear-gradient(135deg, var(--secondary), #FBBF24, var(--secondary-vivid));
+    color: #020617;
+    box-shadow: 0 4px 18px rgba(245, 158, 11, 0.25);
+}
+.btn-next:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(245, 158, 11, 0.45);
+}
+.btn-prev {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted); flex: 0.35;
+}
+.btn-prev:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.btn-disabled { opacity: 0.25; pointer-events: none; }
+.btn-copy {
+    background: linear-gradient(135deg, var(--primary-vivid), #7C3AED);
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(139, 92, 246, 0.3);
+}
+.btn-copy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(139, 92, 246, 0.5);
+}
+
+/* ============================================
+   FINAL SCREEN
+   ============================================ */
+.final-screen {
+    display: none; flex-direction: column; gap: 20px;
+    animation: fadeSlideIn 0.5s var(--ease-out);
+}
+.final-screen.active { display: flex; }
+.success-banner { text-align: center; padding: 24px 20px 6px; }
+.success-icon {
+    font-size: 52px; display: block; margin-bottom: 12px;
+    animation: bounceIn 0.6s var(--ease-spring);
+}
+@keyframes bounceIn { 0% { transform: scale(0); opacity: 0; } 60% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
+.success-title {
+    font-family: var(--font-display); font-size: 26px; font-weight: 700;
+    color: #fff; margin-bottom: 8px;
+}
+.success-subtitle { font-size: 14px; color: var(--text-muted); max-width: 520px; margin: 0 auto; line-height: 1.6; }
+
+.preview-box {
+    background: #030712;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md); padding: 22px;
+    font-family: var(--font-mono); font-size: 11px; line-height: 1.65;
+    color: var(--success); max-height: 400px;
+    overflow-y: auto; white-space: pre-wrap; word-break: break-word;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
+}
+.preview-box::-webkit-scrollbar { width: 6px; }
+.preview-box::-webkit-scrollbar-track { background: transparent; }
+.preview-box::-webkit-scrollbar-thumb { background: rgba(52,211,153,0.2); border-radius: 99px; }
+
+/* Images summary in final */
+.images-summary {
+    background: rgba(139, 92, 246, 0.06);
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    border-radius: var(--radius-md);
+    padding: 18px;
+}
+.images-summary h4 {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--primary); text-transform: uppercase;
+    letter-spacing: 0.12em; margin-bottom: 12px;
+}
+.images-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+.img-summary-card {
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.img-thumb {
+    width: 50px; height: 50px; border-radius: 6px;
+    object-fit: cover; border: 1px solid rgba(255,255,255,0.1);
+    flex-shrink: 0;
+}
+.img-thumb-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    overflow: hidden;
+}
+.img-thumb-original {
+    font-size: 10px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.img-thumb-mapped {
+    font-size: 10px;
+    color: var(--secondary);
+    font-weight: 600;
+}
+.img-thumb-mapped code {
+    background: rgba(255,255,255,0.06);
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    color: #fff;
+}
+
+/* Copy Toast */
+.copy-toast {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: rgba(16, 185, 129, 0.95);
+    color: #020617; padding: 16px 32px;
+    border-radius: var(--radius-md);
+    font-weight: 800; font-size: 15px;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 12px 40px rgba(16, 185, 129, 0.4);
+    z-index: 999; transition: transform 0.35s var(--ease-spring);
+    pointer-events: none;
+}
+.copy-toast.show { transform: translate(-50%, -50%) scale(1); }
+
+/* ============================================
+   EVE TIP
+   ============================================ */
+.eve-tip {
+    background: linear-gradient(135deg, rgba(245,158,11,0.05), rgba(139,92,246,0.05));
+    border: 1px solid rgba(245,158,11,0.12);
+    border-radius: var(--radius-md); padding: 18px 20px; margin-top: 4px;
+}
+.eve-tip-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.eve-tip-avatar {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--secondary), var(--accent));
+    display: flex; align-items: center; justify-content: center; font-size: 12px;
+}
+.eve-tip-name {
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--secondary); text-transform: uppercase;
+    letter-spacing: 0.12em; font-weight: 700;
+}
+.eve-tip-text { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; font-style: italic; }
+
+/* ============================================
+   LOGIN OVERLAY
+   ============================================ */
+.login-overlay {
+    position: fixed; inset: 0;
+    background: rgba(5, 7, 17, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+}
+.login-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 40px; text-align: center;
+    width: 90%; max-width: 400px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    animation: fadeSlideIn 0.5s var(--ease-out);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+    text-align: center; padding: 22px 20px 26px;
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--text-dim); letter-spacing: 0.08em;
+    border-top: 1px solid var(--border-color);
+    position: relative; z-index: 10;
+}
+footer a { color: var(--primary); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 640px) {
+    header { padding: 14px 16px; }
+    .header-tag { display: none; }
+    .logo-text h1 { font-size: 15px; }
+    main { margin: 18px auto 36px; padding: 0 12px; gap: 16px; }
+    .panel { padding: 26px 18px 22px; min-height: 360px; border-radius: 18px; }
+    .step-title { font-size: 22px; }
+    .step-subtitle { font-size: 13px; margin-bottom: 20px; }
+    .options-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .option-btn { padding: 16px 10px; }
+    .option-icon { font-size: 24px; }
+    .option-title { font-size: 11px; }
+    .form-row { grid-template-columns: 1fr; }
+    .action-buttons { flex-direction: column; gap: 10px; }
+    .btn-prev { flex: 1; }
+    .preview-box { font-size: 10px; padding: 16px; max-height: 280px; }
+    .success-title { font-size: 22px; }
+    .image-gallery { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 380px) {
+    .options-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="login-overlay" id="loginOverlay">
+    <div class="login-box">
+        <div class="logo-badge" style="margin: 0 auto 20px;">PV</div>
+        <h2 style="font-family: var(--font-display); font-size: 24px; color: #fff; margin-bottom: 8px;">Acceso al Generador</h2>
+        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 24px;">Ingresá tus credenciales para continuar.</p>
+        
+        <div class="form-group" style="text-align: left;">
+            <label class="form-label">Usuario</label>
+            <input type="text" class="form-input" id="login_user" onkeypress="if(event.key==='Enter') document.getElementById('login_pass').focus()">
+        </div>
+        <div class="form-group" style="text-align: left; position: relative;">
+            <label class="form-label">Código de Acceso</label>
+            <input type="password" class="form-input" id="login_pass" style="padding-right: 40px;" onkeypress="if(event.key==='Enter') checkLogin()">
+            <span onclick="togglePassword()" title="Mostrar/Ocultar" style="position: absolute; right: 14px; top: 38px; cursor: pointer; color: var(--text-dim); font-size: 16px; user-select: none;">👁️</span>
+        </div>
+        <button class="btn btn-copy" style="width: 100%; margin-top: 10px;" onclick="checkLogin()">Ingresar</button>
+        <p id="login_error" style="color: var(--danger); font-size: 12px; margin-top: 12px; display: none;">Credenciales incorrectas.</p>
+    </div>
+</div>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<header>
+    <div class="logo-area">
+        <div class="logo-badge">PV</div>
+        <div class="logo-text">
+            <h1>Evelina Guerra</h1>
+            <span>Generador de Página de Ventas</span>
+        </div>
+    </div>
+    <span class="header-tag">Infoproductos</span>
+</header>
+
+<main>
+    <!-- Progress -->
+    <div class="progress-container" id="progressBarArea">
+        <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <div class="steps-row">
+            <span id="stepProgressNum">Paso 1 de 7</span>
+            <span>Sección: <strong id="stepProgressName">Tipo de Producto</strong></span>
+        </div>
+    </div>
+
+    <!-- Wizard -->
+    <div id="wizardArea">
+        <div class="panel">
+            <form id="wizardForm" onsubmit="event.preventDefault();">
+
+                <!-- STEP 1: TIPO DE INFOPRODUCTO -->
+                <div class="step-content active" data-step="1">
+                    <span class="step-badge">Paso 01 · ¿Qué vendés?</span>
+                    <h2 class="step-title">¿Qué tipo de infoproducto vendés?</h2>
+                    <p class="step-subtitle">Elegí una opción. Esto define la estructura completa de tu carta de ventas.</p>
+
+                    <div class="options-grid">
+                        <div class="option-btn active" data-value="curso" onclick="selectOption('tipo', this, 'curso')">
+                            <span class="option-icon">🎓</span>
+                            <span class="option-title">Curso Online</span>
+                        </div>
+                        <div class="option-btn" data-value="ebook" onclick="selectOption('tipo', this, 'ebook')">
+                            <span class="option-icon">📘</span>
+                            <span class="option-title">Ebook / Guía</span>
+                        </div>
+                        <div class="option-btn" data-value="membresia" onclick="selectOption('tipo', this, 'membresia')">
+                            <span class="option-icon">🔑</span>
+                            <span class="option-title">Membresía</span>
+                        </div>
+                        <div class="option-btn" data-value="taller" onclick="selectOption('tipo', this, 'taller')">
+                            <span class="option-icon">🎯</span>
+                            <span class="option-title">Taller / Workshop</span>
+                        </div>
+                        <div class="option-btn" data-value="mentoria" onclick="selectOption('tipo', this, 'mentoria')">
+                            <span class="option-icon">🧠</span>
+                            <span class="option-title">Mentoría 1 a 1</span>
+                        </div>
+                        <div class="option-btn" data-value="plantillas" onclick="selectOption('tipo', this, 'plantillas')">
+                            <span class="option-icon">📦</span>
+                            <span class="option-title">Pack de Plantillas</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="tipo_selected" value="curso">
+                </div>
+
+                <!-- STEP 2: NICHO / TEMÁTICA -->
+                <div class="step-content" data-step="2">
+                    <span class="step-badge">Paso 02 · Tu Nicho</span>
+                    <h2 class="step-title">¿De qué temática es tu producto?</h2>
+                    <p class="step-subtitle">Elegí el área. Si no encontrás la tuya, tocá "Otra temática" y escribila.</p>
+
+                    <div class="options-grid">
+                        <div class="option-btn active" data-value="marketing" onclick="selectOption('nicho', this, 'marketing')">
+                            <span class="option-icon">📣</span>
+                            <span class="option-title">Marketing y Ventas</span>
+                        </div>
+                        <div class="option-btn" data-value="diseno" onclick="selectOption('nicho', this, 'diseno')">
+                            <span class="option-icon">🎨</span>
+                            <span class="option-title">Diseño y Creatividad</span>
+                        </div>
+                        <div class="option-btn" data-value="fitness" onclick="selectOption('nicho', this, 'fitness')">
+                            <span class="option-icon">💪</span>
+                            <span class="option-title">Fitness y Nutrición</span>
+                        </div>
+                        <div class="option-btn" data-value="finanzas" onclick="selectOption('nicho', this, 'finanzas')">
+                            <span class="option-icon">💰</span>
+                            <span class="option-title">Finanzas e Inversión</span>
+                        </div>
+                        <div class="option-btn" data-value="programacion" onclick="selectOption('nicho', this, 'programacion')">
+                            <span class="option-icon">💻</span>
+                            <span class="option-title">Programación y Tech</span>
+                        </div>
+                        <div class="option-btn" data-value="desarrollo" onclick="selectOption('nicho', this, 'desarrollo')">
+                            <span class="option-icon">🧘</span>
+                            <span class="option-title">Desarrollo Personal</span>
+                        </div>
+                        <div class="option-btn" data-value="idiomas" onclick="selectOption('nicho', this, 'idiomas')">
+                            <span class="option-icon">🌍</span>
+                            <span class="option-title">Idiomas</span>
+                        </div>
+                        <div class="option-btn" data-value="otro_nicho" onclick="selectOption('nicho', this, 'otro_nicho')">
+                            <span class="option-icon">✏️</span>
+                            <span class="option-title">Otra Temática</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group custom-input-group" id="customNichoArea">
+                        <label class="form-label" for="custom_nicho_val">Escribí tu temática:</label>
+                        <input type="text" class="form-input" id="custom_nicho_val" placeholder="Ej: Fotografía, Cocina, Astrología..." oninput="saveForm()">
+                    </div>
+                    <input type="hidden" id="nicho_selected" value="marketing">
+                </div>
+
+                <!-- STEP 3: TONO DE VENTA -->
+                <div class="step-content" data-step="3">
+                    <span class="step-badge">Paso 03 · El Tono</span>
+                    <h2 class="step-title">¿Cómo querés vender?</h2>
+                    <p class="step-subtitle">El tono cambia todo: la urgencia, las palabras, la emoción. Elegí el que te represente.</p>
+
+                    <div class="options-grid">
+                        <div class="option-btn active" data-value="aspiracional" onclick="selectOption('tono', this, 'aspiracional')">
+                            <span class="option-icon">🚀</span>
+                            <span class="option-title">Aspiracional</span>
+                        </div>
+                        <div class="option-btn" data-value="urgente" onclick="selectOption('tono', this, 'urgente')">
+                            <span class="option-icon">⏰</span>
+                            <span class="option-title">Urgente y Directo</span>
+                        </div>
+                        <div class="option-btn" data-value="educativo" onclick="selectOption('tono', this, 'educativo')">
+                            <span class="option-icon">📚</span>
+                            <span class="option-title">Educativo y Cercano</span>
+                        </div>
+                        <div class="option-btn" data-value="emocional" onclick="selectOption('tono', this, 'emocional')">
+                            <span class="option-icon">💖</span>
+                            <span class="option-title">Emocional y Personal</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="tono_selected" value="aspiracional">
+
+                    <div class="eve-tip">
+                        <div class="eve-tip-header">
+                            <div class="eve-tip-avatar">💡</div>
+                            <span class="eve-tip-name">Tip de Eve</span>
+                        </div>
+                        <p class="eve-tip-text">Si vendés cursos de marketing, "Aspiracional" funciona genial. Si vendés bienestar o salud, "Emocional" conecta más. Si sos coach o mentor, probá "Educativo".</p>
+                    </div>
+                </div>
+
+                <!-- STEP 4: DOLORES DEL PÚBLICO -->
+                <div class="step-content" data-step="4">
+                    <span class="step-badge">Paso 04 · Dolores</span>
+                    <h2 class="step-title">¿Qué le frustra a tu alumno ideal?</h2>
+                    <p class="step-subtitle">Tocá para activar o desactivar. Ya vienen los más comunes de tu nicho.</p>
+
+                    <div class="checkbox-list" id="painsCheckboxList"></div>
+
+                    <div class="eve-tip" style="margin-top:16px;">
+                        <div class="eve-tip-header">
+                            <div class="eve-tip-avatar">🧠</div>
+                            <span class="eve-tip-name">Psicología de venta</span>
+                        </div>
+                        <p class="eve-tip-text">La sección de "Problema" es el alma de la carta de ventas. Si el lector siente que escribiste su frustración exacta, no deja de leer. Dejá los que apliquen.</p>
+                    </div>
+                </div>
+
+                <!-- STEP 5: PROMESA Y PÚBLICO -->
+                <div class="step-content" data-step="5">
+                    <span class="step-badge">Paso 05 · El Gran Cambio</span>
+                    <h2 class="step-title">¿Qué van a lograr con tu producto?</h2>
+                    <p class="step-subtitle">No uses palabras raras de marketing. Escribí como si se lo contaras a un amigo.</p>
+
+                    <div class="form-group">
+                        <label class="form-label" for="promesa_producto">¿Qué va a lograr tu cliente al terminar? <span>*</span></label>
+                        <input type="text" class="form-input" id="promesa_producto" placeholder="Ej: Bajar 3 kilos, conseguir su primer cliente, aprender a tejer..." oninput="clearError(this); saveForm()">
+                        <p class="form-hint">Con esto armaremos un Titular que llame muchísimo la atención.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="publico_producto">¿A quién va dirigido exactamente? <span>*</span></label>
+                        <input type="text" class="form-input" id="publico_producto" placeholder="Ej: Madres solteras, diseñadores principiantes, personas con poco tiempo..." oninput="clearError(this); saveForm()">
+                        <p class="form-hint">Para la sección "Para quién es esto".</p>
+                    </div>
+                </div>
+
+                <!-- STEP 6: DATOS Y FORMATO -->
+                <div class="step-content" data-step="6">
+                    <span class="step-badge">Paso 06 · Tu Producto</span>
+                    <h2 class="step-title">Datos y formato de tu infoproducto</h2>
+                    <p class="step-subtitle">Completá los datos clave para que la IA no invente nada.</p>
+
+                    <div class="form-group">
+                        <label class="form-label" for="nombre_producto">Nombre del Producto <span>*</span></label>
+                        <input type="text" class="form-input" id="nombre_producto" placeholder="Ej: Método Instagram Magnético, Guía de Ayuno..." oninput="clearError(this); saveForm()">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="formato_producto">¿En qué formato está?</label>
+                            <select class="form-input" id="formato_producto" style="background: rgba(255, 255, 255, 0.03); color: #fff;" onchange="saveForm()">
+                                <option value="videos">Videos grabados</option>
+                                <option value="pdf">PDF / Ebook</option>
+                                <option value="vivo">Clases en vivo</option>
+                                <option value="mixto">Mixto (Videos + Textos)</option>
+                                <option value="audio">Audios / Podcast</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="cantidad_producto">Cantidad (Ej: páginas o módulos)</label>
+                            <input type="text" class="form-input" id="cantidad_producto" placeholder="Ej: 10 módulos, 50 páginas..." oninput="saveForm()">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label class="form-label" for="detalles_producto">¿Qué incluye por dentro? (Opcional)</label>
+                        <textarea class="form-textarea" id="detalles_producto" placeholder="Ej: Módulo 1: Estrategia, Módulo 2: Ventas... o los temas principales de tu libro." oninput="saveForm()"></textarea>
+                        <p class="form-hint">Si lo dejás vacío, la IA usará texto de relleno sin inventar temas nuevos.</p>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="precio_producto">Precio (con moneda) <span>*</span></label>
+                            <input type="text" class="form-input" id="precio_producto" placeholder="Ej: USD 97, $29.900 ARS" oninput="clearError(this); saveForm()">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="precio_anterior">Precio anterior (tachado)</label>
+                            <input type="text" class="form-input" id="precio_anterior" placeholder="Ej: USD 197 (opcional)" oninput="saveForm()">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="bonus_producto">¿Qué bonus regalás? (Nombre y descripción)</label>
+                        <textarea class="form-textarea" id="bonus_producto" placeholder="Ej:&#10;- Bonus 1: Checklist de compras. Contiene una lista de proveedores.&#10;- Bonus 2: Grupo VIP. Acceso a nuestra comunidad de WhatsApp." oninput="saveForm()"></textarea>
+                        <p class="form-hint">Escribí brevemente de qué trata cada bonus para que la IA no invente el contenido.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="garantia_producto">¿Ofrecés garantía?</label>
+                        <input type="text" class="form-input" id="garantia_producto" placeholder="Ej: 7 días de devolución sin preguntas" oninput="saveForm()">
+                    </div>
+                </div>
+
+                <!-- STEP 7: CONFIANZA Y DUDAS -->
+                <div class="step-content" data-step="7">
+                    <span class="step-badge">Paso 07 · Confianza</span>
+                    <h2 class="step-title">¿Por qué confiar en vos?</h2>
+                    <p class="step-subtitle">Ayudá a tus clientes a despejar sus dudas y entender por qué sos la persona indicada.</p>
+
+                    <div class="form-group">
+                        <label class="form-label" for="nombre_creador">Tu Nombre (el creador) <span>*</span></label>
+                        <input type="text" class="form-input" id="nombre_creador" placeholder="Ej: Evelina Guerra, Coach Marcos..." oninput="clearError(this); saveForm()">
+                    </div>
+
+                    <label class="form-label">¿Por qué deberían escucharte a vos? (Marcá las que apliquen)</label>
+                    <div class="checkbox-list" style="margin-bottom: 20px;">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="autoridad_superado" value="Yo mismo superé este problema y enseño cómo lo hice." style="display:none;" onchange="this.parentElement.classList.toggle('selected', this.checked); saveForm()">
+                            <div class="check-indicator">✓</div><p class="checkbox-text">Yo mismo superé este problema.</p>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="autoridad_titulos" value="Tengo títulos, estudios o certificaciones formales en este tema." style="display:none;" onchange="this.parentElement.classList.toggle('selected', this.checked); saveForm()">
+                            <div class="check-indicator">✓</div><p class="checkbox-text">Tengo títulos/estudios en el tema.</p>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="autoridad_experiencia" value="Tengo varios años de experiencia trabajando en esto." style="display:none;" onchange="this.parentElement.classList.toggle('selected', this.checked); saveForm()">
+                            <div class="check-indicator">✓</div><p class="checkbox-text">Tengo varios años de experiencia.</p>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="objeciones_producto">¿Cuáles son las 2 excusas o dudas más comunes antes de comprarte?</label>
+                        <textarea class="form-textarea" id="objeciones_producto" placeholder="Ej:&#10;¿Necesito experiencia previa?&#10;¿Me va a llevar mucho tiempo al día?" oninput="saveForm()"></textarea>
+                        <p class="form-hint">Con esto la IA armará las Preguntas Frecuentes perfectas.</p>
+                    </div>
+                </div>
+
+                <!-- STEP 8: DISEÑO VISUAL -->
+                <div class="step-content" data-step="8">
+                    <span class="step-badge">Paso 08 · Estética</span>
+                    <h2 class="step-title">Colores y Diseño</h2>
+                    <p class="step-subtitle">Dale un estilo visual a tu página. (Dejalo vacío para que la IA elija).</p>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="estilo_fondo">¿Fondo Claro u Oscuro?</label>
+                            <select class="form-input" id="estilo_fondo" style="background: rgba(255, 255, 255, 0.03); color: #fff;" onchange="saveForm()">
+                                <option value="modo_oscuro">Modo Oscuro (Dark Mode)</option>
+                                <option value="modo_claro">Modo Claro (Light Mode)</option>
+                                <option value="ia_decide">Que la IA decida</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="color_principal" style="display:flex; justify-content:space-between; align-items:center;">
+                                Color Principal (Acento)
+                                <span id="colorHexLabel" style="font-family:var(--font-mono); color:var(--text-dim); font-size:11px;">#A78BFA</span>
+                            </label>
+                            <input type="color" class="form-input" id="color_principal" value="#A78BFA" style="height:52px; padding:4px 8px; cursor:pointer;" oninput="document.getElementById('colorHexLabel').innerText = this.value.toUpperCase(); saveForm()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 9: IMÁGENES -->
+                <div class="step-content" data-step="9">
+                    <span class="step-badge">Paso 09 · Imágenes</span>
+                    <h2 class="step-title">Ingresá las URLs de tus imágenes</h2>
+                    <p class="step-subtitle">Subí tus imágenes a algún servidor (ej: postimages.org, imgur) y pegá acá las URLs directas. Máximo 8 imágenes.</p>
+
+                    <div class="form-group" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); padding: 18px; border-radius: var(--radius-md); margin-bottom: 20px;">
+                        <div class="form-group">
+                            <label class="form-label" for="imageUrlInput">URL de la imagen 🔗</label>
+                            <input type="text" class="form-input" id="imageUrlInput" placeholder="Ej: https://i.postimg.cc/abc/portada.png" onkeypress="handleUrlKeyPress(event)">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="imageTagInput">Sección donde se mostrará la imagen</label>
+                            <select class="form-input" id="imageTagInput" style="background: #111424; border: 1.5px solid rgba(255, 255, 255, 0.08); color: #fff;">
+                                <option value="hero">📍 Encabezado / Título</option>
+                                <option value="producto">📦 Mockup Producto</option>
+                                <option value="autor">👤 Foto del Autor</option>
+                                <option value="testimonio">⭐ Testimonio</option>
+                                <option value="resultado">📊 Resultado / Prueba</option>
+                                <option value="bonus">🎁 Bonus</option>
+                                <option value="otro">📎 Otra</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-copy" style="margin-top: 6px; width: 100%;" onclick="addImageUrl()">Agregar Imagen 🔗</button>
+                    </div>
+
+                    <div class="image-gallery" id="imageGallery"></div>
+                    <div class="images-counter" id="imagesCounter"></div>
+
+                    <div class="eve-tip" style="margin-top:14px;">
+                        <div class="eve-tip-header">
+                            <div class="eve-tip-avatar">📷</div>
+                            <span class="eve-tip-name">Tip de Eve</span>
+                        </div>
+                        <p class="eve-tip-text">Al usar enlaces URL directos (que terminen en .jpg, .png o .webp), la IA cargará tus imágenes reales al instante en tu página de ventas final. Si no tenés, salteá este paso tranqui.</p>
+                    </div>
+                </div>
+
+                <!-- STEP 10: LINK DE PAGO / CTA -->
+                <div class="step-content" data-step="10">
+                    <span class="step-badge">Paso 10 · El Cierre</span>
+                    <h2 class="step-title">¿Dónde van a comprar?</h2>
+                    <p class="step-subtitle">Último paso. Ingresá el link de pago o la forma de contacto.</p>
+
+                    <div class="form-group">
+                        <label class="form-label" for="link_pago">Link de pago o checkout <span>*</span></label>
+                        <input type="text" class="form-input" id="link_pago" placeholder="Ej: https://hotmart.com/tu-producto, link de MercadoPago..." oninput="clearError(this); saveForm()">
+                        <p class="form-hint">Puede ser Hotmart, Gumroad, TiendaNube, MercadoPago, etc.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="link_whatsapp">WhatsApp de consultas (opcional)</label>
+                        <input type="text" class="form-input" id="link_whatsapp" placeholder="Ej: +5493585123456" oninput="saveForm()">
+                        <p class="form-hint">Si querés agregar un botón de "Tengo dudas, escribime".</p>
+                    </div>
+
+                    <div class="eve-tip">
+                        <div class="eve-tip-header">
+                            <div class="eve-tip-avatar">🚀</div>
+                            <span class="eve-tip-name">Casi listo</span>
+                        </div>
+                        <p class="eve-tip-text">En el siguiente paso te entregamos tu prompt de carta de ventas completo con los 12 bloques persuasivos, listo para pegar en tu IA favorita. ¡La IA va a escribir todo por vos!</p>
+                    </div>
+                </div>
+
+            </form>
+
+            <div class="action-buttons">
+                <button type="button" class="btn btn-prev btn-disabled" id="btnPrev" onclick="changeStep(-1)">← Anterior</button>
+                <button type="button" class="btn btn-next" id="btnNext" onclick="changeStep(1)">Generar tu página 🚀</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FINAL SCREEN -->
+    <div class="final-screen" id="finalScreen">
+        <div class="panel" style="min-height: auto;">
+            <div>
+                <div class="success-banner">
+                    <span class="success-icon">🚀</span>
+                    <h2 class="success-title">¡Tu Prompt de Generación está Listo!</h2>
+                    <p class="success-subtitle">Copiá el prompt de abajo y pegalo directamente en tu IA de programación favorita (Lovable, Cursor, v0, etc.). La IA te creará tu Página de Ventas interactiva completa, con todo el diseño premium y el copy detallado listo para publicar.</p>
+                </div>
+
+                <div class="preview-box" id="promptPreview"></div>
+
+                <!-- Images summary if any -->
+                <div class="images-summary" id="imagesSummary" style="display:none; margin-top:16px;">
+                    <h4>📸 Imágenes enlazadas en el prompt</h4>
+                    <div class="images-summary-grid" id="imagesSummaryGrid"></div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button type="button" class="btn btn-prev" onclick="resetWizard()">← Editar datos</button>
+                <button type="button" class="btn btn-copy" onclick="copyPromptToClipboard()">📋 Copiar Prompt</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div class="copy-toast" id="copyToast">✓ ¡Copiado al portapapeles!</div>
+
+<footer>
+    Herramienta de <a href="https://instagram.com/evelinaaguerra" target="_blank" rel="noopener">@evelinaaguerra</a> · Generador de Página de Ventas · 2026
+</footer>
+
+<script>
+/* ============================================
+   PAIN DATABASE (by Nicho)
+   ============================================ */
+const PAIN_DATABASE = {
+    marketing: [
+        "Frustración por publicar contenido todos los días y no generar ventas reales.",
+        "Confusión sobre qué estrategia seguir: reels, ads, email marketing, todo junto...",
+        "Miedo a invertir en publicidad y perder plata sin entender qué salió mal.",
+        "Sensación de que 'ya probé de todo' pero nada funciona para escalar."
+    ],
+    diseno: [
+        "Inseguridad por compararse con otros diseñadores que parecen más talentosos.",
+        "Frustración por cobrar poco y no saber cómo armar paquetes de valor.",
+        "Miedo a perder clientes por no dominar las herramientas o tendencias nuevas.",
+        "Agotamiento de hacer mil correcciones para clientes que no valoran el trabajo."
+    ],
+    fitness: [
+        "Frustración por hacer dietas extremas que no se sostienen y generan efecto rebote.",
+        "Falta de una rutina personalizada que se adapte a su horario real.",
+        "Desconfianza hacia programas milagrosos que prometen cambios en 7 días.",
+        "Vergüenza o incomodidad para ir a un gimnasio sin saber qué hacer."
+    ],
+    finanzas: [
+        "Estrés constante por llegar justo a fin de mes sin margen de ahorro.",
+        "Miedo a invertir y perder plata por falta de conocimiento financiero.",
+        "Frustración por no entender cripto, bolsa ni opciones reales de inversión.",
+        "Sensación de que 'el dinero nunca alcanza' sin importar cuánto gane."
+    ],
+    programacion: [
+        "Frustración por intentar aprender solo con tutoriales que no se conectan entre sí.",
+        "Síndrome del impostor: sentir que 'no soy suficientemente bueno' para trabajar.",
+        "Miedo a postularse a trabajos tech sin experiencia real en proyectos.",
+        "Confusión sobre qué lenguaje o tecnología aprender primero."
+    ],
+    desarrollo: [
+        "Sentirse estancado/a: saber que puede más pero no encontrar el camino.",
+        "Ansiedad por el futuro, procrastinación y falta de foco.",
+        "Haber probado libros, podcast y charlas de motivación que no generaron cambio real.",
+        "Sensación de estar en 'piloto automático' sin rumbo claro."
+    ],
+    idiomas: [
+        "Frustración por estudiar años de inglés/idioma y no poder mantener una conversación.",
+        "Vergüenza a hablar frente a otros por miedo a equivocarse.",
+        "Aburrimiento con métodos académicos que se sienten como volver al colegio.",
+        "Falta de tiempo para asistir a clases presenciales con horarios rígidos."
+    ],
+    otro_nicho: [
+        "Frustración por consumir mucho contenido gratuito que no genera un cambio real.",
+        "Miedo a invertir en un programa que no cumpla lo que promete.",
+        "Sensación de estar atrapado/a sin avanzar hacia sus objetivos.",
+        "Falta de un plan claro, paso a paso, que le diga exactamente qué hacer."
+    ]
+};
+
+/* ============================================
+   TEMPLATE DATABASE (strategic presets by nicho)
+   ============================================ */
+const TEMPLATE_DATABASE = {
+    marketing: {
+        headline: "Dejá de publicar sin estrategia y empezá a generar ventas reales desde tus redes.",
+        historia: "Yo también pasé por ahí: publicaba 5 veces por semana, invertía en ads y no veía un peso de retorno. Hasta que entendí que el problema no era la cantidad de contenido sino la estructura de mi sistema de ventas.",
+        transformacion: "De publicar sin estrategia a tener un sistema que convierte seguidores en clientes que pagan, de forma predecible y sin quemarte en el proceso.",
+        testimonio: "\"En 3 semanas de aplicar el método, generé mis primeras 5 ventas desde Instagram sin invertir un peso en publicidad.\" — Camila, community manager.",
+        urgencia: "Precio de lanzamiento válido hasta el domingo. Después sube al precio normal."
+    },
+    diseno: {
+        headline: "Dejá de cobrar migajas y empezá a vender diseño como un servicio premium.",
+        historia: "Arranqué haciendo logos a $500 por desesperación. Diseñaba 12 horas diarias para apenas cubrir el alquiler. Hasta que entendí que el problema no era mi talento — era cómo presentaba y vendía mi trabajo.",
+        transformacion: "De cobrar por hora a armar paquetes de diseño que comunican valor, te posicionan como profesional premium y te permiten vivir de lo que amás.",
+        testimonio: "\"Tripliqué mis tarifas con el mismo portfolio. Solo cambié cómo presento mis servicios y los clientes no dudaron.\" — Sofía, diseñadora freelance.",
+        urgencia: "Los cupos para esta edición son limitados a 30 personas para asegurar feedback personalizado."
+    },
+    fitness: {
+        headline: "Transformá tu cuerpo con una rutina que se adapta a vos y no al revés.",
+        historia: "Probé todas las dietas y rutinas de moda. Hacía cardio 6 días a la semana y los resultados no aparecían. El día que entendí que la clave era la personalización, todo cambió.",
+        transformacion: "De sentirte estancado/a y frustrado/a a tener un plan que respeta tu cuerpo, tu tiempo y tus gustos — con resultados que se mantienen.",
+        testimonio: "\"Bajé 8 kilos en 2 meses sin pasar hambre ni vivir en el gimnasio. La clave fue tener un plan real que se adaptó a mi rutina.\" — Martín.",
+        urgencia: "Oferta de lanzamiento solo esta semana. Incluye 2 bonus extra que no estarán disponibles después."
+    },
+    finanzas: {
+        headline: "Dejá de vivir al día y empezá a construir tu libertad financiera desde cero.",
+        historia: "A los 27 me di cuenta de que ganaba bien pero no me quedaba nada. Cero ahorros, cero inversiones, pura incertidumbre. El cambio empezó cuando aprendí a automatizar mi dinero.",
+        transformacion: "De vivir al día a tener un sistema automático de ahorro e inversión que trabaja por vos, incluso mientras dormís.",
+        testimonio: "\"En 6 meses pasé de no tener ni un peso ahorrado a tener mi primer fondo de emergencia y mi primera inversión activa.\" — Julieta.",
+        urgencia: "Este precio especial aplica solo para los primeros 50 inscritos. Después sube un 40%."
+    },
+    programacion: {
+        headline: "Aprendé a programar de verdad: con proyectos reales, no tutoriales infinitos.",
+        historia: "Pasé 6 meses viendo videos de YouTube sobre Python. Sabía un poco de todo y no sabía nada a la vez. El cambio fue cuando armé mi primer proyecto real y entendí que se aprende haciendo.",
+        transformacion: "De ver tutoriales sin fin a tener un portfolio de proyectos reales que te abren las puertas a tu primer trabajo tech.",
+        testimonio: "\"Conseguí mi primer trabajo como developer junior a los 4 meses de empezar el programa. El portfolio fue la clave.\" — Lucas.",
+        urgencia: "Los cupos son limitados porque cada alumno recibe code review personalizado."
+    },
+    desarrollo: {
+        headline: "Salí del piloto automático y empezá a construir la vida que querés.",
+        historia: "Tenía todo 'bien' en papel pero sentía un vacío. Seguía la inercia sin saber qué quería realmente. El día que me hice las preguntas incómodas, empecé a moverme de verdad.",
+        transformacion: "De sentirte estancado/a y sin rumbo a tener claridad total sobre tus objetivos y un plan concreto para alcanzarlos.",
+        testimonio: "\"En 30 días pasé de la parálisis total a tener mi proyecto personal en marcha. No exagero, me cambió la perspectiva completa.\" — Andrea.",
+        urgencia: "Esta edición incluye sesiones grupales en vivo que no se repiten. Una vez que cierra, la próxima apertura es en 3 meses."
+    },
+    idiomas: {
+        headline: "Hablá inglés con confianza en 90 días, sin academia y desde tu casa.",
+        historia: "Estudié inglés 8 años en instituto y no podía mantener una conversación. Me frustraba porque la gramática la sabía, pero la boca no me funcionaba. Descubrí que el secreto era otro.",
+        transformacion: "De congelarte cada vez que tenés que hablar en inglés a mantener conversaciones fluidas, con confianza y sin traducir mentalmente.",
+        testimonio: "\"A los 2 meses ya podía tener una reunión de trabajo en inglés sin pedir traductor. El método de inmersión funciona de verdad.\" — Fernando.",
+        urgencia: "Precio de lanzamiento por tiempo limitado. Incluye acceso de por vida."
+    },
+    otro_nicho: {
+        headline: "Conseguí resultados reales con un método probado paso a paso.",
+        historia: "Yo estuve exactamente donde vos estás ahora: consumiendo contenido gratuito sin aplicar nada. Hasta que encontré un sistema que me dio estructura y resultados en semanas.",
+        transformacion: "De consumir sin implementar a tener un plan claro que te lleva del punto A al punto B con pasos concretos.",
+        testimonio: "\"Fue el primer programa que realmente me hizo implementar. En pocas semanas ya tenía resultados que llevaba meses esperando.\" — Cliente.",
+        urgencia: "Oferta especial de lanzamiento válida solo esta semana."
+    }
+};
+
+/* ============================================
+   STATE
+   ============================================ */
+let currentStep = 1;
+const totalSteps = 10;
+let uploadedImages = []; // { file, dataUrl, tag }
+
+/* ============================================
+   INIT
+   ============================================ */
+function checkLogin() {
+    const user = document.getElementById('login_user').value.trim().toLowerCase();
+    const pass = document.getElementById('login_pass').value.trim().toLowerCase();
+    
+    if (user === 'generador' && pass === 'pagina2026') {
+        document.getElementById('loginOverlay').style.display = 'none';
+    } else {
+        document.getElementById('login_error').style.display = 'block';
+    }
+}
+
+function togglePassword() {
+    const input = document.getElementById('login_pass');
+    if (input.type === 'password') {
+        input.type = 'text';
+    } else {
+        input.type = 'password';
+    }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    restoreForm();
+    loadPainsList();
+    updateStepUI();
+});
+
+/* ============================================
+   GENERIC OPTION SELECTOR
+   ============================================ */
+function selectOption(field, element, value) {
+    const step = element.closest('.step-content').getAttribute('data-step');
+    document.querySelectorAll(`[data-step="${step}"] .option-btn`).forEach(b => b.classList.remove('active'));
+    element.classList.add('active');
+    document.getElementById(`${field}_selected`).value = value;
+
+    // Custom nicho input
+    if (field === 'nicho') {
+        document.getElementById('customNichoArea').style.display = value === 'otro_nicho' ? 'block' : 'none';
+        loadPainsList();
+    }
+
+    saveForm();
+}
+
+/* ============================================
+   LOAD PAINS
+   ============================================ */
+function loadPainsList() {
+    const nicho = document.getElementById('nicho_selected').value;
+    const container = document.getElementById('painsCheckboxList');
+    container.innerHTML = '';
+    const pains = PAIN_DATABASE[nicho] || PAIN_DATABASE.otro_nicho;
+
+    pains.forEach(pain => {
+        const item = document.createElement('div');
+        item.className = 'checkbox-item selected';
+        item.setAttribute('data-pain', pain);
+        item.onclick = function () { this.classList.toggle('selected'); saveForm(); };
+        item.innerHTML = `<div class="check-indicator">✓</div><p class="checkbox-text">${pain}</p>`;
+        container.appendChild(item);
+    });
+}
+
+/* ============================================
+   IMAGE URL MANAGEMENT
+   ============================================ */
+function addImageUrl() {
+    const urlInput = document.getElementById('imageUrlInput');
+    const tagInput = document.getElementById('imageTagInput');
+    const url = urlInput.value.trim();
+    const tag = tagInput.value;
+    const maxImages = 8;
+
+    if (!url) return;
+    if (uploadedImages.length >= maxImages) {
+        alert("Máximo 8 imágenes permitidas.");
+        return;
+    }
+    
+    let name = url.split('/').pop() || 'imagen';
+    if (name.includes('?')) {
+        name = name.split('?')[0];
+    }
+    if (name.length > 25) {
+        name = name.substring(0, 22) + '...';
+    }
+
+    uploadedImages.push({
+        name: name,
+        dataUrl: url,
+        tag: tag
+    });
+
+    urlInput.value = '';
+    renderImageGallery();
+    saveForm();
+}
+
+function handleUrlKeyPress(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        addImageUrl();
+    }
+}
+
+function renderImageGallery() {
+    const gallery = document.getElementById('imageGallery');
+    const counter = document.getElementById('imagesCounter');
+    if (!gallery) return;
+    gallery.innerHTML = '';
+
+    uploadedImages.forEach((img, index) => {
+        const card = document.createElement('div');
+        card.className = 'image-card';
+        card.innerHTML = `
+            <img src="${img.dataUrl}" alt="${img.name}" onerror="this.src='https://placehold.co/150?text=Error+de+URL'">
+            <button type="button" class="image-card-remove" onclick="removeImage(${index})" title="Eliminar">✕</button>
+            <div class="image-card-overlay">
+                <span class="image-card-label" title="${img.dataUrl}">${img.name}</span>
+            </div>
+            <select class="image-tag-select" onchange="updateImageTag(${index}, this.value)">
+                <option value="hero" ${img.tag === 'hero' ? 'selected' : ''}>📍 Encabezado / Título</option>
+                <option value="producto" ${img.tag === 'producto' ? 'selected' : ''}>📦 Mockup Producto</option>
+                <option value="autor" ${img.tag === 'autor' ? 'selected' : ''}>👤 Foto del Autor</option>
+                <option value="testimonio" ${img.tag === 'testimonio' ? 'selected' : ''}>⭐ Testimonio</option>
+                <option value="resultado" ${img.tag === 'resultado' ? 'selected' : ''}>📊 Resultado / Prueba</option>
+                <option value="bonus" ${img.tag === 'bonus' ? 'selected' : ''}>🎁 Bonus</option>
+                <option value="otro" ${img.tag === 'otro' ? 'selected' : ''}>📎 Otra</option>
+            </select>
+        `;
+        gallery.appendChild(card);
+    });
+
+    counter.innerText = uploadedImages.length > 0
+        ? `${uploadedImages.length} de 8 imágenes cargadas`
+        : '';
+}
+
+function removeImage(index) {
+    uploadedImages.splice(index, 1);
+    renderImageGallery();
+    saveForm();
+}
+
+function updateImageTag(index, newTag) {
+    uploadedImages[index].tag = newTag;
+    saveForm();
+}
+
+/* ============================================
+   STEP NAVIGATION
+   ============================================ */
+function changeStep(direction) {
+    if (direction === 1 && !validateStep()) return;
+    currentStep += direction;
+    if (currentStep > totalSteps) { showFinalScreen(); }
+    else { updateStepUI(); }
+}
+
+function validateStep() {
+    if (currentStep === 5) {
+        let valid = true;
+        ['promesa_producto', 'publico_producto'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el.value.trim() === '') { el.classList.add('error'); valid = false; }
+        });
+        return valid;
+    }
+    if (currentStep === 6) {
+        let valid = true;
+        ['nombre_producto', 'precio_producto'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el.value.trim() === '') { el.classList.add('error'); valid = false; }
+        });
+        return valid;
+    }
+    if (currentStep === 7) {
+        let valid = true;
+        ['nombre_creador'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el.value.trim() === '') { el.classList.add('error'); valid = false; }
+        });
+        return valid;
+    }
+    if (currentStep === 10) {
+        const lp = document.getElementById('link_pago');
+        if (lp.value.trim() === '') { lp.classList.add('error'); return false; }
+    }
+    return true;
+}
+
+function clearError(el) { el.classList.remove('error'); }
+
+function updateStepUI() {
+    document.querySelectorAll('.step-content').forEach(s => s.classList.remove('active'));
+    const target = document.querySelector(`.step-content[data-step="${currentStep}"]`);
+    if (target) target.classList.add('active');
+
+    const pct = (currentStep / totalSteps) * 100;
+    document.getElementById('progressFill').style.width = `${pct}%`;
+    document.getElementById('stepProgressNum').innerText = `Paso ${currentStep} de ${totalSteps}`;
+
+    const names = {
+        1: "Tipo de Producto", 2: "Nicho", 3: "Tono de Venta",
+        4: "Dolores", 5: "Promesa y Público", 6: "Datos del Producto", 7: "Confianza", 8: "Estética", 9: "Imágenes", 10: "Link de Pago"
+    };
+    document.getElementById('stepProgressName').innerText = names[currentStep];
+
+    document.getElementById('btnPrev').classList.toggle('btn-disabled', currentStep === 1);
+    document.getElementById('btnNext').innerText = currentStep === totalSteps ? "Generar Prompt 🚀" : "Siguiente →";
+
+    document.getElementById('finalScreen').classList.remove('active');
+    document.getElementById('progressBarArea').style.display = 'block';
+    document.getElementById('wizardArea').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showFinalScreen() {
+    document.getElementById('progressBarArea').style.display = 'none';
+    document.getElementById('wizardArea').style.display = 'none';
+    document.getElementById('finalScreen').classList.add('active');
+    buildPromptOutput();
+    renderImagesSummary();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetWizard() {
+    currentStep = 10;
+    updateStepUI();
+}
+
+/* ============================================
+   BUILD PROMPT
+   ============================================ */
+function getMappedFilename(img, index, array) {
+    let tagCount = 0;
+    for (let i = 0; i < index; i++) {
+        if (array[i].tag === img.tag) tagCount++;
+    }
+    const ext = img.name.split('.').pop() || 'png';
+    const cleanExt = ['png', 'jpg', 'jpeg', 'svg', 'webp', 'gif'].includes(ext.toLowerCase()) ? ext.toLowerCase() : 'png';
+    
+    if (img.tag === 'hero') return `portada.${cleanExt}`;
+    if (img.tag === 'producto') return `mockup.${cleanExt}`;
+    if (img.tag === 'autor') return `autor.${cleanExt}`;
+    
+    return `${img.tag}_${tagCount + 1}.${cleanExt}`;
+}
+
+function buildPromptOutput() {
+    const tipo = document.getElementById('tipo_selected').value;
+    const nichoVal = document.getElementById('nicho_selected').value;
+    const customNicho = document.getElementById('custom_nicho_val').value;
+    const nichoReal = (nichoVal === 'otro_nicho' && customNicho.trim()) ? customNicho : getNichoLabel(nichoVal);
+    const tono = document.getElementById('tono_selected').value;
+    
+    // NEW VARIABLES
+    const promesa = document.getElementById('promesa_producto').value || 'Lograr mi gran transformación';
+    const publico = document.getElementById('publico_producto').value || 'Mi cliente ideal';
+    const formato = document.getElementById('formato_producto').value || 'videos';
+    const cantidad = document.getElementById('cantidad_producto').value || 'varios módulos';
+
+    const nombre = document.getElementById('nombre_producto').value || 'Mi Producto';
+    const creador = document.getElementById('nombre_creador').value || 'El Creador';
+    const precio = document.getElementById('precio_producto').value || 'USD XX';
+    const precioAnterior = document.getElementById('precio_anterior').value;
+    const bonus = document.getElementById('bonus_producto').value;
+    const garantia = document.getElementById('garantia_producto').value;
+    const linkPago = document.getElementById('link_pago').value || 'https://...';
+    const linkWA = document.getElementById('link_whatsapp').value;
+    const objeciones = document.getElementById('objeciones_producto').value || '¿Tengo tiempo? Sí. ¿Necesito experiencia? No.';
+    const detalles = document.getElementById('detalles_producto').value;
+    const estiloFondo = document.getElementById('estilo_fondo').value;
+    const colorPrincipal = document.getElementById('color_principal').value;
+
+    // Pains
+    const painItems = [];
+    document.querySelectorAll('#painsCheckboxList .checkbox-item.selected').forEach(item => {
+        painItems.push(item.getAttribute('data-pain'));
+    });
+    const doloresText = painItems.length > 0 ? painItems.map(p => `- ${p}`).join('\\n') : '- Frustración por no encontrar un método que realmente funcione.';
+
+    // Autoridad
+    let autoridadItems = [];
+    if(document.getElementById('autoridad_superado') && document.getElementById('autoridad_superado').checked) autoridadItems.push(document.getElementById('autoridad_superado').value);
+    if(document.getElementById('autoridad_titulos') && document.getElementById('autoridad_titulos').checked) autoridadItems.push(document.getElementById('autoridad_titulos').value);
+    if(document.getElementById('autoridad_experiencia') && document.getElementById('autoridad_experiencia').checked) autoridadItems.push(document.getElementById('autoridad_experiencia').value);
+    const autoridadTexto = autoridadItems.length > 0 ? autoridadItems.join(' ') : 'Tengo mucha pasión por ayudar a otras personas con esto.';
+
+    const preset = TEMPLATE_DATABASE[nichoVal] || TEMPLATE_DATABASE.otro_nicho;
+
+    // Tono description
+    const tonoDesc = {
+        aspiracional: "aspiracional, motivador, que haga soñar al lector con su versión mejorada",
+        urgente: "urgente y directo, con ritmo acelerado, frases cortas y sensación de escasez",
+        educativo: "educativo y cercano, como un mentor que te explica todo con paciencia",
+        emocional: "emocional y personal, que toque fibras íntimas y genere identificación profunda"
+    }[tono] || "cercano y persuasivo";
+
+    // Tipo label
+    const tipoLabel = { curso: "Curso Online", ebook: "Ebook / Guía Digital", membresia: "Membresía", taller: "Taller / Workshop en vivo", mentoria: "Mentoría 1 a 1", plantillas: "Pack de Plantillas" }[tipo] || tipo;
+
+    let temarioTexto = '';
+    if (detalles && detalles.trim()) {
+        temarioTexto = `Utiliza EXACTAMENTE estos módulos/temas y NO inventes ningún otro:\n"${detalles.trim()}"`;
+    } else {
+        temarioTexto = `IMPORTANTE: NO incluyas ninguna lista de módulos, capítulos ni temario. Ya que el creador no los proveyó, simplemente redacta un único párrafo genérico describiendo el formato. NO inventes un temario ni uses placeholders del tipo "Módulo 1".`;
+    }
+
+    let bonusText = '';
+    let bonusSectionPrompt = '';
+    if (bonus && bonus.trim()) {
+        const bonusList = bonus.trim().split('\n').filter(b => b.trim());
+        bonusText = bonusList.map(b => `   - "${b.trim()}"`).join('\n');
+        
+        bonusSectionPrompt = `7. QUÉ INCLUYE (Lo Concreto de la Oferta)
+- Creá un bloque atractivo visualmente detallando el producto en sí: Es un ${tipoLabel} compuesto por ${cantidad} en formato ${formato}. Creá módulos o capítulos atractivos organizados en una lista visual o acordeones interactivos. ${temarioTexto}
+- A continuación, integrá los bonus. Los bonus incluidos son ÚNICAMENTE los siguientes (respétalos estrictamente y NO agregues ni inventes ningún otro bonus adicional):
+${bonusText}
+- Redactá cada uno de estos bonus basándote ÚNICAMENTE en la descripción proporcionada. NO inventes características, temas ni beneficios que no estén en el texto original. Solo dales formato atractivo visualmente y agrégales un precio estimado individual.
+- Al final sumá el valor total estimado de todos los bonus (ej: "Valor total de los bonus: USD XXX") para reforzar el anclaje de precio.`;
+    } else {
+        bonusSectionPrompt = `7. QUÉ INCLUYE (Lo Concreto de la Oferta)
+- Creá un bloque atractivo visualmente detallando el producto en sí: Es un ${tipoLabel} compuesto por ${cantidad} en formato ${formato}. Creá módulos o capítulos atractivos organizados en una lista visual o acordeones interactivos. ${temarioTexto}
+- IMPORTANTE: El producto no incluye ningún bonus adicional. NO inventes ni agregues ninguna sección de bonus ni menciones regalos adicionales. Omite este bloque de bonus por completo de la página.`;
+    }
+
+    // Garantia
+    const tieneGarantia = garantia && garantia.trim() && garantia.trim().toLowerCase() !== 'no tengo';
+    const garantiaInstruction = tieneGarantia
+        ? `Incluí una sección de garantía visible con un ícono de escudo. La garantía es: "${garantia.trim()}". Escribí un párrafo que elimine todo riesgo percibido.`
+        : 'No incluyas sección de garantía. En su lugar, reforzá la confianza con más prueba social.';
+
+    // Precio
+    const tienePrecioAnterior = precioAnterior && precioAnterior.trim();
+
+    // Images mapping for the prompt
+    let imageInstructions = '';
+    if (uploadedImages.length > 0) {
+        const imgList = uploadedImages.map((img, i) => {
+            return `   - Imagen ${i + 1} (${img.tag}): Usa exactamente la URL: "${img.dataUrl}" (alt descriptivo para ${img.tag}).`;
+        }).join('\n');
+        
+        imageInstructions = `
+ 
+PAUTAS PARA LAS IMÁGENES (OBLIGATORIO USAR ESTAS URLS REALES):
+El usuario cargó las siguientes imágenes reales para su proyecto. Usa EXACTAMENTE estas URLs directas de internet en el atributo src de las etiquetas <img> en sus secciones correspondientes:
+${imgList}
+Por ejemplo, si la imagen es para el hero, usa <img src="URL_PROPORCIONADA" />. No uses placeholders locales ni cambies estas direcciones.`;
+    } else {
+        imageInstructions = `
+ 
+PAUTAS PARA IMÁGENES:
+Usa placeholders de imágenes estilizados o ilustraciones SVG modernas para el mockup del producto, la foto del autor y los testimonios, listos para que el usuario los reemplace fácilmente en el futuro.`;
+    }
+
+    const finalPrompt = `Actúa como un Diseñador y Programador Web Frontend Senior con un gusto exquisito para el diseño minimalista, lujoso y persuasivo de tipo "Dark Mode" de alta conversión.
+
+Quiero que crees una Página de Ventas (Sales Page) interactiva premium de una sola página en React con Vite y Tailwind CSS para el infoproducto "${nombre}" de la mano de ${creador}.
+
+El tono de toda la página debe ser: ${tonoDesc}.
+IMPORTANTE: Redactá todo el copy en español neutro y coloquial (Latinoamérica). NO uses modismos argentinos ni voseo (nada de "vos", "tenés", "sos", "comprá"). Usá un "tú" o "ustedes" natural y cercano para que sea perfectamente entendido por toda la audiencia hispanohablante.
+IMPORTANTE: No uses esquemas, resúmenes ni placeholders del tipo "[aquí va el texto]". Redactá y expandí todo el copy persuasivo con textos detallados, atractivos, de gran valor y completos para cada bloque, asegurando que la página esté lista para vender desde el primer instante.
+
+Sigue rigurosamente estas pautas visuales y funcionales del SISTEMA DE DISEÑO:
+
+1. TIPOGRAFÍA Y ACCESIBILIDAD PREMIUM:
+   - sans: "Plus Jakarta Sans" para todos los componentes interactivos, botones de acción y cuerpo del texto de lectura fluida.
+   - serif: "Playfair Display" (usada con tracking-tight) para los grandes titulares para dar autoridad, sofisticación y carácter de alta alcurnia.
+   - mono: "JetBrains Mono" para etiquetas pequeñas de contexto, precios, porcentajes y tags, enfatizando el rigor técnico y comercial.
+
+2. PALETA DE COLORES OSCURA Y RESPLANDORES DUALES:
+   - El fondo debe ser un azul marino-grisáceo profundo y limpio (#050711, #070A15 o #090D1A). No uses negro plano puro (#000000) para las tarjetas; usa variaciones ricas como #0F1220 o #111628 para crear bento-grids tridimensionales y jerarquía visual.
+   - Contraste: Textos principales sobre fondo oscuro usando #F8FAFC, textos de soporte en slate-300 o grisáceo.
+   - Debe contar con resplandores duales (glow box-shadow) en las llamadas a la acción clave:
+     * Botón de compra / CTA Principal (Violeta/Fucsia o Naranja vibrante): Con animación interactiva y resplandor sutil para guiar la conversión.
+     * Botón de WhatsApp / Consultas (Verde Esmeralda): Con un resplandor flotante suave de fondo.
+
+3. COMPOSICIÓN Y ESTRUCTURA DE LA PÁGINA DE VENTAS (14 BLOQUES ESTRATÉGICOS EN ORDEN):
+
+1. TITULAR (La Promesa Grande)
+- Título serif gigante que capture de inmediato al visitante. Redactá un titular de alta conversión que prometa exactamente esto: "${promesa}".
+- (Nota técnica interna, NO lo escribas textualmente en la web): Para que cumpla políticas publicitarias, NO uses promesas exageradas de dinero ni promesas milagrosas. Mantené un copy persuasivo pero realista y ético.
+
+2. SUBTITULAR (El Contexto)
+- Un subtítulo de 2 a 3 líneas que detalle claramente: quién es ${creador}, qué logra exactamente con "${nombre}" y que es especial para este público: "${publico}".
+
+3. DOLOR (Identificación de Dolores)
+- Grid de tarjetas de contraste que retraten los dolores típicos de tu alumno/cliente ideal. Desarrollá cada uno de estos dolores de forma empática para que el visitante se sienta identificado:
+${doloresText}
+
+4. AGITACIÓN (Las Consecuencias de la Inacción)
+- Un bloque que describa de manera realista qué pasa si el cliente no toma acción hoy para resolver sus problemas (la frustración de seguir estancado, el tiempo perdido, la pérdida de dinero, el estrés acumulado). Hacé que sientan la urgencia real de solucionarlo ahora.
+
+5. SOLUCIÓN (La Salida con tu Producto)
+- Presentá "${nombre}" como la salida definitiva, lógica y natural a toda esa frustración.
+- Explica qué es (un ${tipoLabel} creado por ${creador}), para quién es, qué incluye y cuál es su factor diferencial (su propuesta de valor única).
+
+6. QUIÉN SOY YO (Storytelling y Autoridad)
+- Bloque con diseño de dos columnas. En una columna, una biografía en primera persona (storytelling del creador) basada en: "${preset.historia}", explicando por qué ${creador} está calificada para guiar al lector en este camino. En la otra columna, colocá un contenedor elegante para la foto del autor.
+
+${bonusSectionPrompt}
+
+8. PARA QUIÉN ES (Filtrar al Cliente Ideal)
+- Una sección dividida (ej: "Para quién es" vs "Para quién NO es") estructurada en tarjetas visualmente claras, permitiendo filtrar al cliente ideal y descartar a personas sin compromiso.
+
+9. PRUEBA SOCIAL (Testimonios Reales)
+- Redactá 3 testimonios completos, creíbles y con nombres y roles. El primero basalo en: ${preset.testimonio}. Los otros 2 inventalos acordes al nicho y que muestren resultados específicos y medibles.
+
+10. PRECIO + BOTÓN DE PAGO (Claro y sin rodeos)
+- Bento-grid o tarjeta destacada con el desglose de valor. Sumá los precios estimados individuales de los módulos y bonus para mostrar el valor total original tachado.
+${tienePrecioAnterior
+    ? `- Mostrá el precio anterior ${precioAnterior.trim()} tachado y el precio actual ${precio} destacado en grande.\n- Escribí "Ahorrás [la diferencia]" de forma visible y llamativa.`
+    : `- Mostrá el precio actual de ${precio} de forma destacada y en tamaño monumental.`}
+- Agregá un botón de compra gigante con el enlace de pago directo a: ${linkPago}
+
+11. GARANTÍA (Bajar el Riesgo)
+${garantiaInstruction}
+
+12. URGENCIA / ESCASEZ (Motivar la acción ahora)
+- Un banner destacado con fondo llamativo y un cronómetro de cuenta regresiva simulado (UI timer) o contador visual, con un llamado a actuar de inmediato basado en: "${preset.urgencia}".
+
+13. FAQ (Preguntas Frecuentes)
+- Una sección de acordeones interactivos (FAQs) con al menos 4 preguntas y respuestas de confianza para disipar las últimas dudas de compra sobre acceso, pagos, etc.
+
+14. BOTÓN FINAL (Repetir el CTA)
+- El cierre motivacional final de la carta.
+- Botón principal de compra grande y visible apuntando a: ${linkPago}
+${linkWA && linkWA.trim() ? `- Colocá un botón secundario flotante de WhatsApp o sección de dudas: "Tengo preguntas, chatear con un asesor" que apunte a: https://wa.me/${linkWA.replace(/[^0-9]/g, '')}` : '- IMPORTANTE: NO incluyas ningún botón ni sección de WhatsApp. El creador no ofrece soporte por ese medio.'}
+- Footer limpio con copyright y link a redes de ${creador}.${imageInstructions}
+
+4. ESTILO Y DISEÑO VISUAL
+${estiloFondo === 'modo_oscuro' ? '- Usá un Modo Oscuro (Dark Mode) con fondos profundos y elegantes.' : estiloFondo === 'modo_claro' ? '- Usá un Modo Claro (Light Mode) con fondos blancos o pasteles limpios y minimalistas.' : '- Usá el modo de color (claro u oscuro) que mejor encaje con este nicho.'}
+${colorPrincipal ? `- Como color principal o de acento para botones y detalles, utilizá la paleta: ${colorPrincipal.trim()}.` : '- Creá una paleta de colores premium que se adapte perfectamente al nicho.'}
+- Burbujas de Ventas Dinámicas (Social Proof): DEBES PROGRAMAR notificaciones emergentes (tipo toast) en React usando 'setInterval' o 'setTimeout'. Estas notificaciones deben estar ocultas inicialmente, hacer una animación de entrada (aparecer), quedarse visibles unos 4 segundos con frases como "Estela acaba de comprar", "Karina aprovechó el descuento", y luego hacer una animación de salida (desaparecer). Este ciclo debe repetirse aleatoriamente simulando compras en tiempo real. PROHIBIDO dejarlas estáticas o fijas en la pantalla.
+
+Genera esta landing de forma prolija, de principio a fin, creando los archivos src/types.ts, src/data.ts, index.css y App.tsx. Prioriza los espaciados generosos, colores balanceados en contraste y micro-interacciones sutiles para dar sensación de aplicación premium.`;
+
+    document.getElementById('promptPreview').innerText = finalPrompt;
+}
+
+function getNichoLabel(val) {
+    const labels = { marketing: "Marketing y Ventas", diseno: "Diseño y Creatividad", fitness: "Fitness y Nutrición", finanzas: "Finanzas e Inversión", programacion: "Programación y Tecnología", desarrollo: "Desarrollo Personal", idiomas: "Idiomas", otro_nicho: "Otro" };
+    return labels[val] || val;
+}
+
+/* ============================================
+   IMAGES SUMMARY (Final screen)
+   ============================================ */
+function renderImagesSummary() {
+    const container = document.getElementById('imagesSummary');
+    const grid = document.getElementById('imagesSummaryGrid');
+
+    if (uploadedImages.length === 0) {
+        container.style.display = 'none';
+        return;
+    }
+
+    container.style.display = 'block';
+    grid.innerHTML = '';
+
+    uploadedImages.forEach((img, i) => {
+        const mappedName = getMappedFilename(img, i, uploadedImages);
+        const wrapper = document.createElement('div');
+        wrapper.className = 'img-summary-card';
+        wrapper.innerHTML = `
+            <img src="${img.dataUrl}" class="img-thumb" alt="${img.name}">
+            <div class="img-thumb-details">
+                <span class="img-thumb-original">${img.name}</span>
+                <span class="img-thumb-mapped">Renombrala a: <code>${mappedName}</code></span>
+            </div>
+        `;
+        grid.appendChild(wrapper);
+    });
+}
+
+/* ============================================
+   COPY TO CLIPBOARD
+   ============================================ */
+function copyPromptToClipboard() {
+    const text = document.getElementById('promptPreview').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        showToast();
+    }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast();
+    });
+}
+
+function showToast() {
+    const t = document.getElementById('copyToast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ============================================
+   PERSISTENCE
+   ============================================ */
+function saveForm() {
+    const data = {
+        tipo: document.getElementById('tipo_selected').value,
+        nicho: document.getElementById('nicho_selected').value,
+        customNicho: document.getElementById('custom_nicho_val').value,
+        tono: document.getElementById('tono_selected').value,
+        promesa: document.getElementById('promesa_producto').value,
+        publico: document.getElementById('publico_producto').value,
+        formato: document.getElementById('formato_producto').value,
+        cantidad: document.getElementById('cantidad_producto').value,
+        nombre: document.getElementById('nombre_producto').value,
+        creador: document.getElementById('nombre_creador').value,
+        precio: document.getElementById('precio_producto').value,
+        precioAnt: document.getElementById('precio_anterior').value,
+        bonus: document.getElementById('bonus_producto').value,
+        garantia: document.getElementById('garantia_producto').value,
+        objeciones: document.getElementById('objeciones_producto').value,
+        detalles: document.getElementById('detalles_producto').value,
+        estiloFondo: document.getElementById('estilo_fondo').value,
+        colorPrincipal: document.getElementById('color_principal').value,
+        linkPago: document.getElementById('link_pago').value,
+        linkWA: document.getElementById('link_whatsapp').value
+    };
+    localStorage.setItem('m3p_sales_generator', JSON.stringify(data));
+}
+
+function restoreForm() {
+    const raw = localStorage.getItem('m3p_sales_generator');
+    if (!raw) return;
+    try {
+        const d = JSON.parse(raw);
+        document.getElementById('tipo_selected').value = d.tipo || 'curso';
+        document.getElementById('nicho_selected').value = d.nicho || 'marketing';
+        document.getElementById('custom_nicho_val').value = d.customNicho || '';
+        document.getElementById('tono_selected').value = d.tono || 'aspiracional';
+        if(d.promesa) document.getElementById('promesa_producto').value = d.promesa;
+        if(d.publico) document.getElementById('publico_producto').value = d.publico;
+        if(d.formato) document.getElementById('formato_producto').value = d.formato;
+        if(d.cantidad) document.getElementById('cantidad_producto').value = d.cantidad;
+        document.getElementById('nombre_producto').value = d.nombre || '';
+        document.getElementById('nombre_creador').value = d.creador || '';
+        document.getElementById('precio_producto').value = d.precio || '';
+        document.getElementById('precio_anterior').value = d.precioAnt || '';
+        document.getElementById('bonus_producto').value = d.bonus || '';
+        document.getElementById('garantia_producto').value = d.garantia || '';
+        if(d.objeciones) document.getElementById('objeciones_producto').value = d.objeciones;
+        if(d.detalles) document.getElementById('detalles_producto').value = d.detalles;
+        if(d.estiloFondo) document.getElementById('estilo_fondo').value = d.estiloFondo;
+        if(d.colorPrincipal) {
+            document.getElementById('color_principal').value = d.colorPrincipal;
+            if(document.getElementById('colorHexLabel')) document.getElementById('colorHexLabel').innerText = d.colorPrincipal.toUpperCase();
+        }
+        document.getElementById('link_pago').value = d.linkPago || '';
+        document.getElementById('link_whatsapp').value = d.linkWA || '';
+
+        // Restore active buttons
+        document.querySelectorAll('[data-step="1"] .option-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-value') === d.tipo));
+        document.querySelectorAll('[data-step="2"] .option-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-value') === d.nicho));
+        document.querySelectorAll('[data-step="3"] .option-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-value') === d.tono));
+
+        if (d.nicho === 'otro_nicho') document.getElementById('customNichoArea').style.display = 'block';
+    } catch (e) { console.error(e); }
+}
+</script>
+</body>
+</html>
