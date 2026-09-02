@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Generador de Página de Ventas — Evelina Guerra</title>
 <meta name="description" content="Generá el prompt perfecto para crear tu Página de Ventas profesional para infoproductos. Herramienta gratuita de Evelina Guerra.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0B0F'/%3E%3Crect x='6' y='19' width='5' height='8' rx='2' fill='%231668FF'/%3E%3Crect x='13.5' y='13' width='5' height='14' rx='2' fill='%237B2FF7'/%3E%3Crect x='21' y='6' width='5' height='21' rx='2' fill='%23E5127D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -13,23 +14,21 @@
    DESIGN TOKENS
    ============================================ */
 :root {
-    --bg-dark: #050711;
-    --bg-subtle: rgba(15, 18, 32, 0.6);
-    --card-bg: rgba(17, 22, 40, 0.55);
-    --primary: #A78BFA;
-    --primary-vivid: #8B5CF6;
-    --primary-glow: rgba(139, 92, 246, 0.15);
-    --secondary: #F59E0B;
-    --secondary-vivid: #D97706;
-    --secondary-glow: rgba(245, 158, 11, 0.12);
-    --accent: #F472B6;
-    --accent-glow: rgba(244, 114, 182, 0.1);
-    --success: #34D399;
-    --success-vivid: #10B981;
+    --bg-dark: #08080C;
+    --bg-subtle: rgba(19, 19, 28, 0.6);
+    --card-bg: rgba(26, 26, 38, 0.55);
+    --primary: #B98BFF;
+    --primary-vivid: #7B2FF7;
+    --primary-glow: rgba(123, 47, 247, 0.15);
+    --secondary: #FF9B4D;
+    --secondary-vivid: #FF7A18;
+    --secondary-glow: rgba(255, 122, 24, 0.12);
+    --accent: #FF6FB4;
+    --accent-glow: rgba(229, 18, 125, 0.1);
     --danger: #EF4444;
-    --text-main: #E2E8F0;
-    --text-muted: #94A3B8;
-    --text-dim: #64748B;
+    --text-main: #F5F4FA;
+    --text-muted: #9C9AB2;
+    --text-dim: #6B6982;
     --border-color: rgba(255, 255, 255, 0.06);
     --border-hover: rgba(255, 255, 255, 0.12);
     --radius-sm: 10px;
@@ -67,7 +66,7 @@ body {
     filter: blur(160px); pointer-events: none;
     opacity: 0.15; z-index: 0;
 }
-.blob-1 { top: -12%; right: -10%; width: 550px; height: 550px; background: radial-gradient(circle, var(--primary-vivid), #6D28D9); }
+.blob-1 { top: -12%; right: -10%; width: 550px; height: 550px; background: radial-gradient(circle, var(--primary-vivid), #6320D0); }
 .blob-2 { bottom: -12%; left: -10%; width: 480px; height: 480px; background: radial-gradient(circle, var(--secondary), var(--accent)); }
 .blob-3 { top: 45%; left: 50%; transform: translate(-50%, -50%); width: 300px; height: 300px; background: radial-gradient(circle, var(--accent), var(--primary-vivid)); opacity: 0.05; }
 
@@ -86,18 +85,18 @@ header {
 .logo-area { display: flex; align-items: center; gap: 14px; }
 .logo-badge {
     width: 44px; height: 44px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--secondary), #F59E0B, var(--accent));
-    color: #020617;
+    background: linear-gradient(135deg, var(--secondary), #FF9B4D, var(--accent));
+    color: #07070B;
     display: flex; align-items: center; justify-content: center;
     font-family: var(--font-display);
     font-weight: 700; font-size: 14px;
-    box-shadow: 0 0 30px rgba(245, 158, 11, 0.45);
+    box-shadow: 0 0 30px rgba(255, 122, 24, 0.45);
     border: 1.5px solid rgba(255, 255, 255, 0.15);
     animation: pulseGlow 3s ease-in-out infinite;
 }
 @keyframes pulseGlow {
-    0%, 100% { box-shadow: 0 0 25px rgba(245, 158, 11, 0.4); }
-    50% { box-shadow: 0 0 45px rgba(245, 158, 11, 0.7); }
+    0%, 100% { box-shadow: 0 0 25px rgba(255, 122, 24, 0.4); }
+    50% { box-shadow: 0 0 45px rgba(255, 122, 24, 0.7); }
 }
 .logo-text h1 { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: #fff; line-height: 1.2; }
 .logo-text span { font-family: var(--font-mono); font-size: 9px; color: var(--secondary); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-top: 2px; }
@@ -105,10 +104,16 @@ header {
     font-family: var(--font-mono); font-size: 10px;
     color: var(--accent);
     background: var(--accent-glow);
-    border: 1px solid rgba(244, 114, 182, 0.2);
+    border: 1px solid rgba(229, 18, 125, 0.2);
     padding: 5px 14px; border-radius: var(--radius-pill);
     letter-spacing: 0.1em;
 }
+.header-volver {
+    font-size: 13px; font-weight: 600; color: var(--primary);
+    text-decoration: none; white-space: nowrap;
+}
+.header-volver:hover { text-decoration: underline; }
+.header-volver:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 
 /* ============================================
    MAIN
@@ -149,7 +154,7 @@ main {
     right: 0; top: 50%; transform: translateY(-50%);
     width: 12px; height: 12px; border-radius: 50%;
     background: var(--secondary);
-    box-shadow: 0 0 14px rgba(245, 158, 11, 0.6);
+    box-shadow: 0 0 14px rgba(255, 122, 24, 0.6);
     border: 2px solid var(--bg-dark);
 }
 .steps-row {
@@ -185,9 +190,9 @@ main {
     font-family: var(--font-mono); font-size: 10px; font-weight: 700;
     text-transform: uppercase; letter-spacing: 0.14em;
     color: var(--primary);
-    background: rgba(139, 92, 246, 0.1);
+    background: rgba(123, 47, 247, 0.1);
     padding: 6px 14px; border-radius: var(--radius-pill);
-    border: 1px solid rgba(139, 92, 246, 0.18);
+    border: 1px solid rgba(123, 47, 247, 0.18);
     margin-bottom: 16px;
 }
 .step-title {
@@ -218,24 +223,24 @@ main {
 }
 .option-btn::before {
     content: ''; position: absolute; inset: 0;
-    background: radial-gradient(circle at center, rgba(139,92,246,0.07), transparent 70%);
+    background: radial-gradient(circle at center, rgba(123, 47, 247,0.07), transparent 70%);
     opacity: 0; transition: opacity 0.3s ease;
 }
 .option-btn:hover::before { opacity: 1; }
 .option-btn:hover {
-    border-color: rgba(139, 92, 246, 0.25);
+    border-color: rgba(123, 47, 247, 0.25);
     transform: translateY(-3px);
     box-shadow: 0 8px 20px rgba(0,0,0,0.25);
 }
 .option-btn.active {
     border-color: var(--primary);
-    background: rgba(139, 92, 246, 0.08);
-    box-shadow: 0 0 25px rgba(139, 92, 246, 0.15), inset 0 0 20px rgba(139,92,246,0.04);
+    background: rgba(123, 47, 247, 0.08);
+    box-shadow: 0 0 25px rgba(123, 47, 247, 0.15), inset 0 0 20px rgba(123, 47, 247,0.04);
 }
 .option-btn.active::after {
     content: '✓'; position: absolute; top: 7px; right: 9px;
-    font-size: 10px; font-weight: 800; color: var(--success);
-    background: rgba(16, 185, 129, 0.15);
+    font-size: 10px; font-weight: 800; color: var(--primary);
+    background: rgba(123, 47, 247, 0.22);
     width: 19px; height: 19px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     animation: popIn 0.3s var(--ease-spring);
@@ -258,8 +263,8 @@ main {
     display: flex; align-items: center; gap: 14px;
     cursor: pointer; transition: all 0.2s ease; user-select: none;
 }
-.checkbox-item:hover { border-color: rgba(139, 92, 246, 0.2); background: rgba(255, 255, 255, 0.03); }
-.checkbox-item.selected { border-color: rgba(52, 211, 153, 0.35); background: rgba(16, 185, 129, 0.04); }
+.checkbox-item:hover { border-color: rgba(123, 47, 247, 0.2); background: rgba(255, 255, 255, 0.03); }
+.checkbox-item.selected { border-color: rgba(123, 47, 247, 0.45); background: rgba(123, 47, 247, 0.06); }
 .check-indicator {
     width: 22px; height: 22px; border-radius: 7px;
     border: 2px solid rgba(255,255,255,0.14);
@@ -268,8 +273,8 @@ main {
     flex-shrink: 0; transition: all 0.2s var(--ease-spring);
 }
 .checkbox-item.selected .check-indicator {
-    background: var(--success-vivid); border-color: var(--success-vivid);
-    color: #020617; transform: scale(1.05);
+    background: var(--primary-vivid); border-color: var(--primary-vivid);
+    color: #F5F4FA; transform: scale(1.05);
 }
 .checkbox-text { font-size: 13px; line-height: 1.55; color: var(--text-main); }
 
@@ -293,10 +298,10 @@ main {
 .form-input::placeholder, .form-textarea::placeholder { color: var(--text-dim); }
 .form-input:focus, .form-textarea:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 18px rgba(139, 92, 246, 0.12);
-    background: rgba(139, 92, 246, 0.03);
+    box-shadow: 0 0 18px rgba(123, 47, 247, 0.12);
+    background: rgba(123, 47, 247, 0.03);
 }
-select option { background: #111424; color: #fff; }
+select option { background: #13131C; color: #fff; }
 .form-input.error, .form-textarea.error {
     border-color: var(--danger);
     box-shadow: 0 0 12px rgba(239, 68, 68, 0.15);
@@ -325,12 +330,12 @@ select option { background: #111424; color: #fff; }
     background: rgba(255, 255, 255, 0.015);
 }
 .image-upload-zone:hover {
-    border-color: rgba(139, 92, 246, 0.3);
-    background: rgba(139, 92, 246, 0.03);
+    border-color: rgba(123, 47, 247, 0.3);
+    background: rgba(123, 47, 247, 0.03);
 }
 .image-upload-zone.dragover {
     border-color: var(--secondary);
-    background: rgba(245, 158, 11, 0.05);
+    background: rgba(255, 122, 24, 0.05);
     transform: scale(1.01);
 }
 .upload-icon { font-size: 40px; margin-bottom: 10px; display: block; }
@@ -430,13 +435,13 @@ select option { background: #111424; color: #fff; }
 }
 .btn:hover::before { opacity: 1; }
 .btn-next {
-    background: linear-gradient(135deg, var(--secondary), #FBBF24, var(--secondary-vivid));
-    color: #020617;
-    box-shadow: 0 4px 18px rgba(245, 158, 11, 0.25);
+    background: linear-gradient(135deg, var(--secondary), #FFB37A, var(--secondary-vivid));
+    color: #07070B;
+    box-shadow: 0 4px 18px rgba(255, 122, 24, 0.25);
 }
 .btn-next:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(245, 158, 11, 0.45);
+    box-shadow: 0 8px 30px rgba(255, 122, 24, 0.45);
 }
 .btn-prev {
     background: rgba(255, 255, 255, 0.04);
@@ -446,13 +451,13 @@ select option { background: #111424; color: #fff; }
 .btn-prev:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
 .btn-disabled { opacity: 0.25; pointer-events: none; }
 .btn-copy {
-    background: linear-gradient(135deg, var(--primary-vivid), #7C3AED);
+    background: linear-gradient(135deg, var(--primary-vivid), #7B2FF7);
     color: #fff;
-    box-shadow: 0 4px 18px rgba(139, 92, 246, 0.3);
+    box-shadow: 0 4px 18px rgba(123, 47, 247, 0.3);
 }
 .btn-copy:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(139, 92, 246, 0.5);
+    box-shadow: 0 8px 30px rgba(123, 47, 247, 0.5);
 }
 
 /* ============================================
@@ -476,22 +481,22 @@ select option { background: #111424; color: #fff; }
 .success-subtitle { font-size: 14px; color: var(--text-muted); max-width: 520px; margin: 0 auto; line-height: 1.6; }
 
 .preview-box {
-    background: #030712;
+    background: #06060A;
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md); padding: 22px;
     font-family: var(--font-mono); font-size: 11px; line-height: 1.65;
-    color: var(--success); max-height: 400px;
+    color: #D6D2EA; max-height: 400px;
     overflow-y: auto; white-space: pre-wrap; word-break: break-word;
     box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
 }
 .preview-box::-webkit-scrollbar { width: 6px; }
 .preview-box::-webkit-scrollbar-track { background: transparent; }
-.preview-box::-webkit-scrollbar-thumb { background: rgba(52,211,153,0.2); border-radius: 99px; }
+.preview-box::-webkit-scrollbar-thumb { background: rgba(123,47,247,0.35); border-radius: 99px; }
 
 /* Images summary in final */
 .images-summary {
-    background: rgba(139, 92, 246, 0.06);
-    border: 1px solid rgba(139, 92, 246, 0.15);
+    background: rgba(123, 47, 247, 0.06);
+    border: 1px solid rgba(123, 47, 247, 0.15);
     border-radius: var(--radius-md);
     padding: 18px;
 }
@@ -549,12 +554,12 @@ select option { background: #111424; color: #fff; }
 .copy-toast {
     position: fixed; top: 50%; left: 50%;
     transform: translate(-50%, -50%) scale(0);
-    background: rgba(16, 185, 129, 0.95);
-    color: #020617; padding: 16px 32px;
+    background: linear-gradient(90deg,#1668FF 0%,#7B2FF7 48%,#E5127D 100%);
+    color: #FFFFFF; padding: 16px 32px;
     border-radius: var(--radius-md);
     font-weight: 800; font-size: 15px;
     display: flex; align-items: center; gap: 10px;
-    box-shadow: 0 12px 40px rgba(16, 185, 129, 0.4);
+    box-shadow: 0 12px 40px rgba(123, 47, 247, 0.55);
     z-index: 999; transition: transform 0.35s var(--ease-spring);
     pointer-events: none;
 }
@@ -564,8 +569,8 @@ select option { background: #111424; color: #fff; }
    EVE TIP
    ============================================ */
 .eve-tip {
-    background: linear-gradient(135deg, rgba(245,158,11,0.05), rgba(139,92,246,0.05));
-    border: 1px solid rgba(245,158,11,0.12);
+    background: linear-gradient(135deg, rgba(255, 122, 24,0.05), rgba(123, 47, 247,0.05));
+    border: 1px solid rgba(255, 122, 24,0.12);
     border-radius: var(--radius-md); padding: 18px 20px; margin-top: 4px;
 }
 .eve-tip-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
@@ -675,7 +680,7 @@ footer a:hover { text-decoration: underline; }
             <span>Generador de Página de Ventas</span>
         </div>
     </div>
-    <span class="header-tag">Infoproductos</span>
+    <a class="header-volver" href="/ayuda/">← Todas las herramientas</a>
 </header>
 
 <main>
@@ -958,9 +963,9 @@ footer a:hover { text-decoration: underline; }
                         <div class="form-group">
                             <label class="form-label" for="color_principal" style="display:flex; justify-content:space-between; align-items:center;">
                                 Color Principal (Acento)
-                                <span id="colorHexLabel" style="font-family:var(--font-mono); color:var(--text-dim); font-size:11px;">#A78BFA</span>
+                                <span id="colorHexLabel" style="font-family:var(--font-mono); color:var(--text-dim); font-size:11px;">#B98BFF</span>
                             </label>
-                            <input type="color" class="form-input" id="color_principal" value="#A78BFA" style="height:52px; padding:4px 8px; cursor:pointer;" oninput="document.getElementById('colorHexLabel').innerText = this.value.toUpperCase(); saveForm()">
+                            <input type="color" class="form-input" id="color_principal" value="#B98BFF" style="height:52px; padding:4px 8px; cursor:pointer;" oninput="document.getElementById('colorHexLabel').innerText = this.value.toUpperCase(); saveForm()">
                         </div>
                     </div>
                 </div>
@@ -978,7 +983,7 @@ footer a:hover { text-decoration: underline; }
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="imageTagInput">Sección donde se mostrará la imagen</label>
-                            <select class="form-input" id="imageTagInput" style="background: #111424; border: 1.5px solid rgba(255, 255, 255, 0.08); color: #fff;">
+                            <select class="form-input" id="imageTagInput" style="background: #13131C; border: 1.5px solid rgba(255, 255, 255, 0.08); color: #fff;">
                                 <option value="hero">📍 Encabezado / Título</option>
                                 <option value="producto">📦 Mockup Producto</option>
                                 <option value="autor">👤 Foto del Autor</option>
@@ -1571,8 +1576,8 @@ Sigue rigurosamente estas pautas visuales y funcionales del SISTEMA DE DISEÑO:
    - mono: "JetBrains Mono" para etiquetas pequeñas de contexto, precios, porcentajes y tags, enfatizando el rigor técnico y comercial.
 
 2. PALETA DE COLORES OSCURA Y RESPLANDORES DUALES:
-   - El fondo debe ser un azul marino-grisáceo profundo y limpio (#050711, #070A15 o #090D1A). No uses negro plano puro (#000000) para las tarjetas; usa variaciones ricas como #0F1220 o #111628 para crear bento-grids tridimensionales y jerarquía visual.
-   - Contraste: Textos principales sobre fondo oscuro usando #F8FAFC, textos de soporte en slate-300 o grisáceo.
+   - El fondo debe ser un azul marino-grisáceo profundo y limpio (#08080C, #0A0A11 o #0C0C14). No uses negro plano puro (#000000) para las tarjetas; usa variaciones ricas como #101018 o #16161F para crear bento-grids tridimensionales y jerarquía visual.
+   - Contraste: Textos principales sobre fondo oscuro usando #F5F4FA, textos de soporte en slate-300 o grisáceo.
    - Debe contar con resplandores duales (glow box-shadow) en las llamadas a la acción clave:
      * Botón de compra / CTA Principal (Violeta/Fucsia o Naranja vibrante): Con animación interactiva y resplandor sutil para guiar la conversión.
      * Botón de WhatsApp / Consultas (Verde Esmeralda): Con un resplandor flotante suave de fondo.
